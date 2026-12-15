@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ---------- TRANSITIONS AU CLIC (nav links) ---------- */
-    const PAGES = ['index.html', 'parcours.html', 'realisations.html', 'veille.html', 'projet.html', 'contact.html'];
+    const PAGES = ['index.html', 'parcours.html', 'projet.html', 'realisations.html', 'veille.html', 'contact.html'];
 
     /* ---------- FLIP CARD (veille ↔ lab) ---------- */
     const flipFront = document.querySelector('.flip-face--front');
@@ -542,23 +542,40 @@ document.addEventListener('DOMContentLoaded', () => {
             service:    'Mettre à disposition un service informatique'
         };
 
+        const DGFIP = { logo: 'images/logo-dgfip.png', tag: 'stage', ctx: 'Stage DGFIP — CID Versailles V12' };
+        const IND   = { logo: 'images/logo-institut-notre-dame.webp', tag: 'pro', label: 'alternance', ctx: 'Alternance — Institut Notre-Dame' };
+
+        // cats : compétences cochées dans le tableau de synthèse
         const MISSIONS = [
-            { titre: 'Portfolio en ligne', desc: 'Création et déploiement d\'un portfolio professionnel avec outils IA.', tag: 'perso', cat: 'presence', ctx: 'Personnel' },
-            { titre: 'Mise en place Active Directory et GPO', desc: 'Déploiement d\'un annuaire Active Directory, création d\'unités d\'organisation, utilisateurs et stratégies de groupe.', tag: 'e6', cat: 'service', ctx: 'Projet E6', github: 'https://github.com/Kevinkdla/srv-ad-dns-dhcp-toolkit' },
-            { titre: 'Configuration DHCP / DNS', desc: 'Installation et paramétrage des services DHCP et DNS sur Windows Server. Attribution dynamique des adresses et résolution de noms.', tag: 'e6', cat: 'service', ctx: 'Projet E6', github: 'https://github.com/Kevinkdla/srv-ad-dns-dhcp-toolkit' },
-            { titre: 'Déploiement supervision Centreon', desc: 'Installation de Centreon, ajout des hôtes, configuration des sondes SNMP et création de tableaux de bord de monitoring.', tag: 'e6', cat: 'service', ctx: 'Projet E6' },
-            { titre: 'Configuration pare-feu pfSense', desc: 'Mise en place de pfSense comme pare-feu et routeur. Règles de filtrage, NAT et segmentation réseau par VLAN.', tag: 'e6', cat: 'patrimoine', ctx: 'Projet E6' },
-            { titre: 'Travaux pratiques réseaux', desc: 'Configuration de switchs, routeurs et VLAN en environnement de travaux pratiques. Adressage IPv4 et routage inter-VLAN.', tag: 'ecole', cat: 'service', ctx: 'TP IPSSI' },
-            { titre: 'Travaux pratiques systèmes', desc: 'Installation et administration de Windows Server et Debian. Gestion des utilisateurs, droits et services.', tag: 'ecole', cat: 'service', ctx: 'TP IPSSI' },
-            { titre: 'Deploy-ADInfra — Toolkit Windows Server', desc: 'Script PowerShell automatisant le déploiement complet d\'une infrastructure Windows Server : AD DS, DNS, DHCP, GPO, diagnostic réseau et sauvegarde depuis un menu interactif.', tag: 'perso', cat: 'service', ctx: 'Personnel' },
-            { titre: 'PentestFR — Framework de pentest', desc: 'Framework Python modulaire couvrant les phases d\'un pentest : reconnaissance nmap/Shodan, brute-force Hydra, post-exploitation KeePass/Hashcat, MITM bettercap et phishing HTTPS.', tag: 'perso', cat: 'incidents', ctx: 'Personnel' },
-            { titre: 'Gestion de tickets IT — Omega', desc: 'Traitement des demandes d\'intervention via l\'outil de ticketing Omega. Réception, analyse et priorisation des tickets selon leur périmètre (matériel, logiciel, fiabilisation). Suivi des interventions et retour aux agents sur les sites des Yvelines gérés par la CID.', logo: 'images/logo-dgfip.png', tag: 'stage', cat: 'incidents', ctx: 'Stage DGFIP — CID Versailles V12' },
-            { titre: 'Campagnes de fiabilisation & interventions postes', desc: 'Participation aux campagnes de fiabilisation du parc : vérification BitLocker (manage-bde), contrôle SecureBoot UEFI, extraction d\'inventaire logiciel. Les postes tournent sous Windows 11 socle, image OS durcie selon les recommandations ANSSI : télémétrie désactivée, configuration sécurisée pour garantir la souveraineté numérique.', logo: 'images/logo-dgfip.png', tag: 'stage', cat: 'patrimoine', ctx: 'Stage DGFIP — CID Versailles V12' },
-            { titre: 'Inventaire du parc — Sigma / GLPI', desc: 'Utilisation du robot d\'inventaire Sigma (basé sur GLPI) pour recenser et mettre à jour les informations des postes agents (numéro, état, date d\'inventaire physique). Gestion des comptes associés dans l\'Active Directory et suivi de la pluralité des profils utilisateurs.', logo: 'images/logo-dgfip.png', tag: 'stage', cat: 'patrimoine', ctx: 'Stage DGFIP — CID Versailles V12' },
-            { titre: 'Architecture réseau — RIE & infrastructure site', img: 'images/IMG_4188.jpeg', logo: 'images/logo-dgfip.png', desc: 'Découverte de l\'infrastructure réseau DGFIP : RIE (Réseau Interministériel de l\'État) réseau privé commun à tous les ministères, accès internet via la PFAI (plateforme proxy centralisée) — le VPN est réservé au télétravail. Identification des LTI (Local Technique Immeuble) et LTE (Local Technique d\'Étage) gérés par le service SYL, câblage VD/DP, baies de brassage et adressage IP par switch.', tag: 'stage', cat: 'patrimoine', ctx: 'Stage DDFIP — Baie de brassage V12' },
-            { titre: 'Installation et mise en service des postes agents', img: 'images/IMG_4191.jpeg', desc: 'Installation complète du matériel (dock, câble Thunderbolt, écrans via HDMI/VGA) et déploiement du socle Windows 11 DGFIP via clé de soclage (Lite Touch Installation). Configuration BIOS Secure Boot, choix du département et du numéro d\'inventaire, activation du mode itinérance. Post-soclage : BitLocker, certificats VPN Cisco, imprimantes, macros LibreOffice.', logo: 'images/logo-dgfip.png', tag: 'stage', cat: 'patrimoine', ctx: 'Stage DGFIP — CID Versailles V12' },
-            { titre: 'Intervention sur site — Serveur DDFIP', img: 'images/IMG_4192.jpeg', logo: 'images/logo-dgfip.png', desc: 'Déplacement sur le site de Saint-Germain-en-Laye dans le cadre des interventions terrain du CID. Les agents du CID sont itinérants et disposent d\'un bureau sur chaque site. Découverte du serveur local de la DDFIP 78 hébergeant les services locaux du site.', tag: 'stage', cat: 'patrimoine', ctx: 'Stage DDFIP — Site Saint-Germain-en-Laye' },
-            { titre: 'Préparation des accès agents — Samba4 (BaoS) & Agenti', desc: 'Configuration des comptes en vue de l\'arrivée de nouveaux agents. Affectation au GPO du site de travail via BaoS (outil de gestion des GPO s\'appuyant sur Samba4, implémentation open source d\'Active Directory). Placement dans les répertoires partagés correspondant au service métier via Agenti (ex : Trésorerie Hospitalière).', logo: 'images/logo-dgfip.png', tag: 'stage', cat: 'patrimoine', ctx: 'Stage DGFIP — CID Versailles V12' },
+            // ---- Alternance Institut Notre-Dame ----
+            { ...IND, titre: 'Masterisation des postes avec FOG', img: 'images/fog-images.webp', desc: 'Préparation d\'un poste modèle, enregistrement du poste au démarrage PXE, capture de son image sur le serveur FOG, puis déploiement sur les postes du parc depuis la console web. Capture ci-contre : reproduction de la procédure dans mon laboratoire Proxmox.', cats: ['patrimoine', 'service'] },
+            { ...IND, titre: 'Mise en place d\'une IA dans l\'établissement (en cours)', desc: 'Projet en cours : mise à disposition d\'un assistant IA pour le personnel de l\'établissement.', cats: ['projet', 'service'] },
+            { ...IND, titre: 'Support informatique aux utilisateurs', desc: 'Support de premier niveau auprès des personnels administratifs et enseignants de l\'établissement (site Pasteur, Saint-Germain-en-Laye).', cats: ['incidents'] },
+
+            // ---- Stage DGFIP ----
+            { ...DGFIP, titre: 'Installation et mise en service des postes agents', img: 'images/IMG_4191.jpeg', desc: 'Installation complète du matériel (dock, câble Thunderbolt, écrans via HDMI/VGA) et déploiement du socle Windows 11 DGFIP via clé de soclage (Lite Touch Installation). Configuration BIOS Secure Boot, choix du département et du numéro d\'inventaire, activation du mode itinérance. Post-soclage : BitLocker, certificats VPN Cisco, imprimantes, macros LibreOffice.', cats: ['patrimoine', 'incidents', 'service'] },
+            { ...DGFIP, titre: 'Campagnes de fiabilisation & interventions postes', desc: 'Participation aux campagnes de fiabilisation du parc : vérification BitLocker (manage-bde), contrôle SecureBoot UEFI, extraction d\'inventaire logiciel. Les postes tournent sous Windows 11 socle, image OS durcie selon les recommandations ANSSI : télémétrie désactivée, configuration sécurisée pour garantir la souveraineté numérique.', cats: ['patrimoine'] },
+            { ...DGFIP, titre: 'Gestion de tickets IT — Omega', desc: 'Traitement des demandes d\'intervention via l\'outil de ticketing Omega. Réception, analyse et priorisation des tickets selon leur périmètre (matériel, logiciel, fiabilisation). Suivi des interventions et retour aux agents sur les sites des Yvelines gérés par la CID.', cats: ['incidents'] },
+            { ...DGFIP, titre: 'Inventaire du parc — Sigma / GLPI', desc: 'Utilisation du robot d\'inventaire Sigma (basé sur GLPI) pour recenser et mettre à jour les informations des postes agents (numéro, état, date d\'inventaire physique). Gestion des comptes associés dans l\'Active Directory et suivi de la pluralité des profils utilisateurs.', cats: ['patrimoine'] },
+            { ...DGFIP, titre: 'Préparation des accès agents — Samba4 (BaoS) & Agenti', desc: 'Configuration des comptes en vue de l\'arrivée de nouveaux agents. Affectation au GPO du site de travail via BaoS (outil de gestion des GPO s\'appuyant sur Samba4, implémentation open source d\'Active Directory). Placement dans les répertoires partagés correspondant au service métier via Agenti (ex : Trésorerie Hospitalière).', cats: ['patrimoine', 'service'] },
+            { ...DGFIP, titre: 'Architecture réseau — RIE & infrastructure site', img: 'images/IMG_4188.jpeg', desc: 'Découverte de l\'infrastructure réseau DGFIP : RIE (Réseau Interministériel de l\'État) réseau privé commun à tous les ministères, accès internet via la PFAI (plateforme proxy centralisée) — le VPN est réservé au télétravail. Identification des LTI (Local Technique Immeuble) et LTE (Local Technique d\'Étage) gérés par le service SYL, câblage VD/DP, baies de brassage et adressage IP par switch.', cats: ['patrimoine'], ctx: 'Stage DDFIP — Baie de brassage V12' },
+            { ...DGFIP, titre: 'Intervention sur site — Serveur DDFIP', img: 'images/IMG_4192.jpeg', desc: 'Déplacement sur le site de Saint-Germain-en-Laye dans le cadre des interventions terrain du CID. Les agents du CID sont itinérants et disposent d\'un bureau sur chaque site. Découverte du serveur local de la DDFIP 78 hébergeant les services locaux du site.', cats: ['patrimoine'], ctx: 'Stage DDFIP — Site Saint-Germain-en-Laye' },
+
+            // ---- Projets école / E6 ----
+            { titre: 'DeskShop — site e-commerce B2B', img: 'images/entreprise-deskshop.webp', desc: 'Projet de groupe à 4 : site vitrine et catalogue pour une entreprise fictive de solutions informatiques, en HTML/CSS/JS natif, publié sur Netlify. Répartition des rôles, échéance de rendu et soutenance ; j\'étais responsable du volet juridique.', tag: 'ecole', cats: ['presence', 'projet', 'service'], ctx: 'Projet IPSSI — groupe de 4', link: 'https://deskshop.netlify.app/' },
+            { titre: 'Mise en place Active Directory et GPO', desc: 'Déploiement d\'un annuaire Active Directory, création d\'unités d\'organisation, utilisateurs et stratégies de groupe.', tag: 'e6', cats: ['patrimoine', 'projet', 'service'], ctx: 'Projet E6', github: 'https://github.com/Kevinkdla/srv-ad-dns-dhcp-toolkit' },
+            { titre: 'Configuration DHCP / DNS', desc: 'Installation et paramétrage des services DHCP et DNS sur Windows Server. Attribution dynamique des adresses et résolution de noms.', tag: 'e6', cats: ['patrimoine', 'projet', 'service'], ctx: 'Projet E6', github: 'https://github.com/Kevinkdla/srv-ad-dns-dhcp-toolkit' },
+            { titre: 'Configuration pare-feu pfSense', desc: 'Mise en place de pfSense comme pare-feu et routeur. Règles de filtrage, NAT et segmentation réseau par VLAN.', tag: 'e6', cats: ['patrimoine'], ctx: 'Projet E6' },
+            { titre: 'Travaux pratiques réseaux', desc: 'Configuration de switchs, routeurs et VLAN en environnement de travaux pratiques. Adressage IPv4 et routage inter-VLAN.', tag: 'ecole', cats: ['service'], ctx: 'TP IPSSI' },
+            { titre: 'Travaux pratiques systèmes', desc: 'Installation et administration de Windows Server et Debian. Gestion des utilisateurs, droits et services.', tag: 'ecole', cats: ['service'], ctx: 'TP IPSSI' },
+            { titre: 'Certifications CNIL (RGPD) et ANSSI (SecNumacadémie)', desc: 'MOOC RGPD de la CNIL : 6 modules validés (80 à 98 %). SecNumacadémie de l\'ANSSI : 4 modules validés (84 à 90 %). Novembre 2025.', tag: 'ecole', cats: ['patrimoine', 'presence'], ctx: 'Formation en ligne', link: 'cnil.html' },
+
+            // ---- Projets personnels ----
+            { titre: 'Deploy-ADInfra — Toolkit Windows Server', desc: 'Script PowerShell automatisant le déploiement complet d\'une infrastructure Windows Server : AD DS, DNS, DHCP, GPO, diagnostic réseau et sauvegarde depuis un menu interactif.', tag: 'perso', cats: ['patrimoine', 'projet', 'service'], ctx: 'Personnel', github: 'https://github.com/Kevinkdla/srv-ad-dns-dhcp-toolkit' },
+            { titre: 'VForge — Infrastructure as Code', img: 'images/vforge_cli.png', desc: 'Outil PowerShell de déploiement de machines virtuelles sur VirtualBox, VMware Workstation et Proxmox VE, à partir d\'un fichier de description (Forgefile). Modèles Packer et laboratoires Terraform (AD, pentest, SOC).', tag: 'perso', cats: ['patrimoine', 'projet', 'service'], ctx: 'Personnel' },
+            { titre: 'PentestFR — Framework de pentest', desc: 'Framework Python modulaire couvrant les phases d\'un pentest : reconnaissance nmap/Shodan, brute-force Hydra, post-exploitation KeePass/Hashcat, MITM bettercap et phishing HTTPS.', tag: 'perso', cats: ['patrimoine', 'service'], ctx: 'Personnel', github: 'https://github.com/Kevinkdla/pentestfr' },
+            { titre: 'Portfolio en ligne', desc: 'Création et déploiement d\'un portfolio professionnel avec outils IA.', tag: 'perso', cats: ['presence', 'service'], ctx: 'Personnel' },
+            { titre: 'Veille technologique automatisée', desc: 'Veille sur PowerToys, Ledger, les véhicules connectés et les navigateurs : alertes Google, journal de veille et tâche planifiée PowerShell qui met à jour la page Veille chaque lundi.', tag: 'perso', cats: [], ctx: 'Personnel', link: 'veille.html' },
         ];
 
         let currentTag = 'all';
@@ -572,7 +589,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     || m.tag === currentTag
                     || (currentTag === 'pro' && m.tag === 'stage');
                 if (!tagMatch) return;
-                if (activeCats.length > 0 && !activeCats.includes(m.cat)) return;
+                if (activeCats.length > 0 && !activeCats.some(c => m.cats.includes(c))) return;
                 count++;
                 html += `
                     <div class="mission-card">
@@ -581,13 +598,14 @@ document.addEventListener('DOMContentLoaded', () => {
                             <h4 class="mission-card__title">${m.titre}</h4>
                             <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
                                 ${m.logo ? `<img src="${m.logo}" alt="" class="mission-card__logo" loading="lazy">` : ''}
-                                <span class="mission-card__tag mission-card__tag--${m.tag}">${m.tag}</span>
+                                <span class="mission-card__tag mission-card__tag--${m.tag}">${m.label || m.tag}</span>
                             </div>
                         </div>
                         <p class="mission-card__desc">${m.desc}</p>
                         <div class="mission-card__footer">
-                            <p class="mission-card__meta">${CATS_LABELS[m.cat]} — ${m.ctx}</p>
+                            <p class="mission-card__meta">${m.cats.length ? m.cats.map(c => CATS_LABELS[c]).join(' · ') + ' — ' : ''}${m.ctx}</p>
                             ${m.github ? `<a href="${m.github}" target="_blank" rel="noopener" class="mission-card__github"><i class="fab fa-github"></i> Voir le projet</a>` : ''}
+                            ${m.link ? `<a href="${m.link}"${m.link.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} class="mission-card__github"><i class="fas fa-arrow-up-right-from-square"></i> Voir</a>` : ''}
                         </div>
                     </div>`;
             });

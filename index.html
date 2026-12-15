@@ -66,7 +66,7 @@
         ]
     }
     </script>
-    <link rel="stylesheet" href="style.css?v=45">
+    <link rel="stylesheet" href="style.css?v=52">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -93,9 +93,9 @@
     <ul class="nav__menu" id="navMenu">
         <li><a href="index.html" class="nav__link">Accueil</a></li>
         <li><a href="parcours.html" class="nav__link">Parcours</a></li>
+        <li><a href="projet.html" class="nav__link">Projet pro</a></li>
         <li><a href="realisations.html" class="nav__link">Réalisations pro</a></li>
         <li><a href="veille.html" class="nav__link">Veille &amp; Lab</a></li>
-        <li><a href="projet.html" class="nav__link">Projet pro</a></li>
         <li><a href="contact.html" class="nav__link">Contact</a></li>
         <li><button class="nav__theme" id="themeToggle" aria-label="Thème sombre"><i class="fas fa-moon"></i></button></li>
     </ul>
@@ -103,9 +103,9 @@
         <ul class="nav__dialog-menu">
             <li><a href="index.html" class="nav__link">Accueil</a></li>
             <li><a href="parcours.html" class="nav__link">Parcours</a></li>
+            <li><a href="projet.html" class="nav__link">Projet pro</a></li>
             <li><a href="realisations.html" class="nav__link">Réalisations pro</a></li>
             <li><a href="veille.html" class="nav__link">Veille &amp; Lab</a></li>
-            <li><a href="projet.html" class="nav__link">Projet pro</a></li>
             <li><a href="contact.html" class="nav__link">Contact</a></li>
         </ul>
     </dialog>
@@ -166,6 +166,105 @@
     </section>
 
     <!-- ===================== COMPÉTENCES ===================== -->
+    <section class="section parcours-accueil" id="parcours-accueil">
+        <div class="container">
+            <h2 class="section__title reveal">Parcours</h2>
+
+            <div class="parcours__intro reveal">
+                <p>Je m'appelle Kevin Granday, actuellement en deuxième année de <strong>BTS SIO option SISR</strong> à l'<strong>IPSSI de Saint-Quentin-en-Yvelines</strong>, en alternance à l'<strong>Institut Notre-Dame</strong> (site Pasteur, Saint-Germain-en-Laye).</p>
+                <p>Après un DAEU, j'ai choisi de me spécialiser dans l'infrastructure et l'administration systèmes. Après un stage à la DGFIP ESI Versailles sur la gestion du parc informatique, le soclage Windows 11 et l'administration réseau des sites des Yvelines, je poursuis ma formation en alternance en tant que technicien informatique.</p>
+                <p>Mon objectif : exercer en tant que technicien systèmes et réseaux dans des environnements où la sécurité et la conformité font partie du quotidien.</p>
+            </div>
+
+            <div class="parcours-frise reveal">
+                <h3 class="objectifs__heading">En quatre étapes</h3>
+            <ol class="frise">
+                <li class="frise__step">
+                    <span class="frise__date">Avant 2025</span>
+                    <h3 class="frise__title">DAEU</h3>
+                    <p class="frise__text">Reprise d'études après plusieurs années d'expérience professionnelle (management, logistique, industrie).</p>
+                </li>
+                <li class="frise__step">
+                    <span class="frise__date">2025</span>
+                    <h3 class="frise__title">BTS SIO SISR — IPSSI SQY</h3>
+                    <p class="frise__text">Entrée en BTS, option infrastructure, systèmes et réseaux. Attestations CNIL (RGPD) et ANSSI (SecNumacadémie).</p>
+                </li>
+                <li class="frise__step">
+                    <span class="frise__date">Avril – juin 2026</span>
+                    <h3 class="frise__title">Stage DGFiP — ESI Versailles</h3>
+                    <p class="frise__text">Service CID : tickets, soclage Windows 11, fiabilisation et inventaire du parc des Yvelines.</p>
+                </li>
+                <li class="frise__step frise__step--now">
+                    <span class="frise__date">Depuis sept. 2026</span>
+                    <h3 class="frise__title">Alternance — Institut Notre-Dame</h3>
+                    <p class="frise__text">Technicien informatique : support aux utilisateurs, gestion du parc, masterisation des postes avec FOG. En cours : mise en place d'une IA dans l'établissement.</p>
+                </li>
+            </ol>
+            </div>
+
+            <a href="parcours.html" class="frise__more reveal">Pourquoi l'informatique, CV, expériences et certifications <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <section class="section blocs-section" id="blocs">
+        <div class="container">
+            <h2 class="section__title reveal">Le BTS SIO en trois blocs</h2>
+            <p class="section__subtitle reveal">Le BTS SIO est découpé en trois blocs de compétences. Pour chacun : ce qu'il recouvre, et où je l'ai mis en pratique.</p>
+
+            <div class="blocs-grid">
+                <article class="bloc-card reveal">
+                    <span class="bloc-card__num">Bloc 1</span>
+                    <h3 class="bloc-card__title">Support et mise à disposition de services informatiques</h3>
+                    <p class="bloc-card__text">Commun aux options SISR et SLAM. Gérer le parc, répondre aux demandes des utilisateurs, mettre un service à disposition, travailler en mode projet. C'est ce bloc que résume le tableau de synthèse.</p>
+                    <p class="bloc-card__label">En pratique</p>
+                    <ul class="bloc-card__list">
+                        <li>Stage DGFiP : tickets Omega, soclage Windows 11, inventaire Sigma / GLPI</li>
+                        <li>Alternance Institut Notre-Dame : support utilisateurs, masterisation des postes avec FOG, mise en place d'une IA pour l'établissement (en cours)</li>
+                    </ul>
+                </article>
+
+                <article class="bloc-card reveal">
+                    <span class="bloc-card__num">Bloc 2 — option SISR</span>
+                    <h3 class="bloc-card__title">Administration des systèmes et des réseaux</h3>
+                    <p class="bloc-card__text">Concevoir une infrastructure réseau, l'installer, la tester, la déployer, puis l'exploiter, la dépanner et la superviser.</p>
+                    <p class="bloc-card__label">En pratique</p>
+                    <ul class="bloc-card__list">
+                        <li>Toolkit PowerShell : Active Directory, DNS, DHCP, GPO sur Windows Server 2019</li>
+                        <li>VForge : déploiement de VM sur VirtualBox, VMware et Proxmox (Packer, Terraform)</li>
+                        <li>Institut Notre-Dame : création d'un nouveau sous-réseau dédié à l'équipe informatique (à venir)</li>
+                    </ul>
+                </article>
+
+                <article class="bloc-card bloc-card--focus reveal">
+                    <span class="bloc-card__num">Bloc 3 — le domaine vers lequel je m'oriente</span>
+                    <h3 class="bloc-card__title">Cybersécurité des services informatiques</h3>
+                    <p class="bloc-card__text">C'est le bloc qui m'intéresse le plus, et le domaine dans lequel je veux poursuivre après le BTS. Il couvre cinq compétences :</p>
+                    <div class="bloc-card__cols">
+                        <ul class="bloc-card__list">
+                            <li>Protéger les données à caractère personnel</li>
+                            <li>Préserver l'identité numérique de l'organisation</li>
+                            <li>Sécuriser les équipements et les usages des utilisateurs</li>
+                            <li>Garantir la disponibilité, l'intégrité et la confidentialité des services et des données</li>
+                            <li>En SISR : assurer la cybersécurité d'une infrastructure réseau, d'un système, d'un service</li>
+                        </ul>
+                        <div>
+                            <p class="bloc-card__label">En pratique</p>
+                            <ul class="bloc-card__list">
+                                <li>MOOC RGPD de la CNIL (6 modules) et SecNumacadémie de l'ANSSI (4 modules)</li>
+                                <li>Stage DGFiP : contrôle BitLocker et Secure Boot sur un socle Windows 11 durci selon l'ANSSI</li>
+                                <li>PentestFR : comprendre les attaques en laboratoire isolé pour mieux protéger</li>
+                            </ul>
+                            <p class="bloc-card__links">
+                                <a href="cnil.html">Certification CNIL</a>
+                                <a href="anssi.html">Certification ANSSI</a>
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
     <section class="section skills-section" id="competences">
         <div class="container">
             <h2 class="section__title reveal">Compétences & Outils</h2>
@@ -194,7 +293,6 @@
             <div class="skills-group reveal">
                 <h3 class="skills-group__label">Supervision & Outils</h3>
                 <div class="skills-grid">
-                    <div class="skill-card"><i class="fas fa-chart-line"></i><span>Centreon</span></div>
                     <div class="skill-card"><i class="fas fa-ticket"></i><span>GLPI</span></div>
                     <div class="skill-card"><i class="fas fa-cube"></i><span>VirtualBox</span></div>
                     <div class="skill-card"><i class="fab fa-git-alt"></i><span>Git</span></div>
@@ -228,6 +326,6 @@
 
         </div><!-- /.page-content -->
 
-    <script src="main.js?v=43"></script>
+    <script src="main.js?v=47"></script>
 </body>
 </html>

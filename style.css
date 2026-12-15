@@ -3990,3 +3990,270 @@ code {
         padding: 0 !important;
     }
 }
+
+/* ---------- BLOCS DU BTS (accueil) ---------- */
+.blocs-section {
+    padding-bottom: 40px;
+}
+
+.blocs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.bloc-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 24px 24px 20px;
+}
+
+.bloc-card--focus {
+    grid-column: 1 / -1;
+    border-left: 3px solid var(--accent);
+}
+
+.bloc-card__num {
+    display: block;
+    line-height: 1.5;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.bloc-card--focus .bloc-card__num {
+    color: var(--accent);
+}
+
+.bloc-card__title {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 6px 0 10px;
+    line-height: 1.3;
+}
+
+.bloc-card__text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 14px;
+}
+
+.bloc-card__label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.bloc-card__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 6px;
+}
+
+.bloc-card__list li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.bloc-card__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+
+.bloc-card--focus .bloc-card__list li::before {
+    background: var(--accent);
+}
+
+.bloc-card__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.bloc-card__links {
+    display: flex;
+    gap: 18px;
+    margin-top: 10px;
+    font-size: 0.88rem;
+}
+
+.bloc-card__links a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .blocs-grid,
+    .bloc-card__cols {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/* ---------- MENTION RGPD (formulaire de contact) ---------- */
+.contact-form__rgpd {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.contact-form__rgpd strong {
+    color: var(--text-primary);
+}
+
+.contact-form__rgpd a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ---------- PARCOURS COURT (accueil) ---------- */
+.parcours-frise {
+    margin: 8px 0 56px;
+}
+
+.parcours-frise .objectifs__heading {
+    margin-bottom: 24px;
+}
+
+.frise {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    position: relative;
+}
+
+.frise::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border-light);
+}
+
+.frise__step {
+    position: relative;
+    padding-top: 26px;
+}
+
+.frise__step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--bg-primary);
+    border: 2px solid var(--text-muted);
+    box-sizing: border-box;
+}
+
+.frise__step--now::before {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.frise__date {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.frise__step--now .frise__date {
+    color: var(--accent);
+}
+
+.frise__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin: 0 0 6px;
+}
+
+.frise__text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.frise__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+    .frise {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-left: 26px;
+    }
+    .frise::before {
+        top: 0;
+        bottom: 0;
+        left: 6px;
+        right: auto;
+        width: 1px;
+        height: auto;
+    }
+    .frise__step {
+        padding-top: 0;
+    }
+    .frise__step::before {
+        left: -26px;
+        top: 3px;
+    }
+}
+
+.parcours-accueil {
+    padding-bottom: 20px;
+}
+
+.parcours-accueil .parcours__intro {
+    margin-top: 24px;
+}
+
+.parcours-accueil .parcours-frise {
+    margin-bottom: 0;
+}
