@@ -4257,3 +4257,12 @@ code {
 .parcours-accueil .parcours-frise {
     margin-bottom: 0;
 }
+
+/* ---------- PREUVES PAR RÉALISATION ---------- */
+.preuves-list { margin-top: 22px; text-align: left; }
+.preuves-list__title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-primary); margin-bottom: 10px; }
+.preuves-list ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+.preuves-list a { display: flex; gap: 10px; font-size: 0.88rem; color: var(--text-secondary); text-decoration: none; padding: 4px 0; border-bottom: 1px solid var(--border-light); }
+.preuves-list a:hover { color: var(--accent); }
+.preuves-list a span { font-family: var(--font-mono); color: var(--accent); min-width: 30px; }
+@media (max-width: 700px) { .preuves-list ul { grid-template-columns: 1fr; } }
