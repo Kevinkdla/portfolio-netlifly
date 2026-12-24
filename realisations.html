@@ -201,6 +201,13 @@
                             <span class="mission-card__tag mission-card__tag--ecole">école</span>
                         </div>
                     </button>
+                    <button class="char-select__portrait" data-idx="4" aria-label="Patrimoine">
+                        <img src="images/patrimoine-tableau-de-bord.webp" alt="Patrimoine" class="char-select__thumb" loading="lazy">
+                        <div class="char-select__info">
+                            <span class="char-select__name">Patrimoine</span>
+                            <span class="mission-card__tag mission-card__tag--perso">perso</span>
+                        </div>
+                    </button>
                 </div>
 
                 <!-- Panneau de détail -->
@@ -395,6 +402,52 @@
                             </div>
                         </div>
                     </div><!-- /.char-panel 2 -->
+
+                    <!-- Panel 4 : Patrimoine -->
+                    <div class="char-panel">
+                        <div class="mission-card project-card">
+                            <div class="mission-card__head">
+                                <h4 class="mission-card__title">Patrimoine — Service local sécurisé et supervisé</h4>
+                                <span class="mission-card__tag mission-card__tag--perso">perso</span>
+                            </div>
+                            <p class="mission-card__desc">Outil personnel de suivi financier qui tourne entièrement sur un PC Windows : serveur Python local, interface web, synchronisation bancaire en lecture seule (API DSP2), tâche planifiée quotidienne. Le projet sert surtout de terrain pour la sécurité : contrôle d'accès, chiffrement, journalisation, sauvegardes et un audit avec corrections.</p>
+                            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.5rem;margin-top:0.75rem;">
+                                <div class="lab__screenshot" data-img="images/patrimoine-tableau-de-bord.webp" style="cursor:zoom-in;">
+                                    <img src="images/patrimoine-tableau-de-bord.webp" alt="Tableau de bord de Patrimoine, données de démonstration" class="lab__img" style="width:100%;height:150px;object-fit:cover;object-position:top;display:block;" loading="lazy">
+                                    <div class="cv-card__overlay"><i class="fas fa-search-plus"></i><span>Agrandir</span></div>
+                                    <span style="display:block;font-size:0.75rem;color:var(--text-muted);padding:4px 8px;">Tableau de bord</span>
+                                </div>
+                                <div class="lab__screenshot" data-img="images/patrimoine-securite.webp" style="cursor:zoom-in;">
+                                    <img src="images/patrimoine-securite.webp" alt="Sauvegarde chiffrée, accès téléphone et journal de sécurité" class="lab__img" style="width:100%;height:150px;object-fit:cover;object-position:top;display:block;" loading="lazy">
+                                    <div class="cv-card__overlay"><i class="fas fa-search-plus"></i><span>Agrandir</span></div>
+                                    <span style="display:block;font-size:0.75rem;color:var(--text-muted);padding:4px 8px;">Sauvegarde chiffrée et journal</span>
+                                </div>
+                                <div class="lab__screenshot" data-img="images/patrimoine-telephone.webp" style="cursor:zoom-in;">
+                                    <img src="images/patrimoine-telephone.webp" alt="Page de consultation sur téléphone, lecture seule" class="lab__img" style="width:100%;height:150px;object-fit:cover;object-position:top;display:block;" loading="lazy">
+                                    <div class="cv-card__overlay"><i class="fas fa-search-plus"></i><span>Agrandir</span></div>
+                                    <span style="display:block;font-size:0.75rem;color:var(--text-muted);padding:4px 8px;">Accès téléphone (lecture seule)</span>
+                                </div>
+                            </div>
+                            <p style="font-size:0.75rem;color:var(--text-muted);margin:0.35rem 0 0;">Captures réalisées avec des données de démonstration.</p>
+                            <div class="project-card__modules">
+                                <span class="fp-module"><i class="fas fa-circle-dot"></i> Serveur sur 127.0.0.1, protections CSRF et DNS rebinding</span>
+                                <span class="fp-module"><i class="fas fa-circle-dot"></i> Code PIN haché (PBKDF2), limitation des essais</span>
+                                <span class="fp-module"><i class="fas fa-circle-dot"></i> Chiffrement du fichier avec DPAPI, sauvegarde AES-256-GCM hors du PC</span>
+                                <span class="fp-module"><i class="fas fa-circle-dot"></i> Journal de sécurité envoyé en syslog vers une VM Wazuh 5 : décodeur YAML, 6 règles Sigma, alerte après 3 codes PIN faux en 5 minutes</span>
+                                <span class="fp-module"><i class="fas fa-circle-dot"></i> Accès téléphone en HTTPS, lecture seule, réseau local</span>
+                                <span class="fp-module"><i class="fas fa-circle-dot"></i> Audit : 29 vérifications, 6 faiblesses corrigées</span>
+                                <span class="fp-module"><i class="fas fa-circle-dot"></i> 29 tests automatiques, lancés avant chaque commit Git</span>
+                            </div>
+                            <div class="project-card__footer">
+                                <p class="mission-card__meta">Cybersécurité des services — Personnel</p>
+                                <div class="project-card__actions">
+                                    <div class="project-card__stack">
+                                        <span class="fp-tag">Python</span><span class="fp-tag">Windows</span><span class="fp-tag">TLS</span><span class="fp-tag">Syslog</span><span class="fp-tag">Wazuh</span><span class="fp-tag">Sigma</span><span class="fp-tag">Git</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- /.char-panel 4 -->
 
                 </div><!-- /.char-detail -->
             </div><!-- /.perso-projects -->
